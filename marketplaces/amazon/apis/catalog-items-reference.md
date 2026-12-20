@@ -2,7 +2,7 @@
 title: Amazon Catalog Items API dossier
 api: Catalog Items API
 version: 2022-04-01
-checked: 2026-11-06
+checked: 2026-12-21
 evidence_status: Official reference and versioned model opened and reviewed; no sandbox or live account tests performed
 ---
 
@@ -10,7 +10,7 @@ evidence_status: Official reference and versioned model opened and reviewed; no 
 |---|---|
 | Scope | Operation-level dossier for Catalog Items API v2022-04-01 only |
 | Operations | `searchCatalogItems`, `getCatalogItem` |
-| Evidence status | Amazon’s official API reference, official versioned model, and role overview were opened and reviewed on 2026-11-06. No sandbox or live account tests were performed. |
+| Evidence status | Amazon’s current API reference, operation pages, versioned model, and role overview were reviewed on 2026-12-21. No sandbox or live account tests were performed. |
 | Payloads | Both operations are GET requests with no operation request-body schema. Successful and error responses are JSON. |
 
 This page documents the shared Amazon catalog lookup surface. A catalog item is not a seller’s listing or offer, and these operations do not create or update listings. Amazon’s overview identifies v2022-04-01 as the current Catalog Items version and v0 and v2020-12-01 as legacy versions. Use the versioned reference/model again before implementation because Amazon can revise documentation and schemas.[1] [3]
@@ -63,9 +63,9 @@ The versioned model declares `application/json` globally for consumes and produc
 
 These are synchronous request/response operations. Neither operation returns an asynchronous job identifier nor documents a polling, completion, notification, or callback lifecycle. Pagination applies only to `searchCatalogItems`: the response may carry next/previous tokens; submit the returned token unchanged as `pageToken`, and stop when the relevant token is absent or the documented 1,000-ASIN ceiling is reached. Keyword counts are estimates, not guaranteed totals.[2]
 
-**Rate-limit source discrepancy:** the opened reference page’s rendered usage-plan text appears as rate 5 requests/second and burst 5 for the operations. The current versioned model JSON explicitly states rate 2 requests/second and burst 2. Because the official sources disagree, this dossier does not designate either as a reliable assigned limit. The reference says the `x-amzn-RateLimit-Limit` header reports the operation’s rate when available and that seller-specific plans may be higher; Amazon’s usage-plan guide should be consulted for current caller-specific behavior.[1] [2] [6]
+**Rate limits checked 2026-12-21:** Amazon's current `searchCatalogItems` and `getCatalogItem` operation pages each list a default rate of 2 requests/second and burst 2, matching the v2022-04-01 model. These are operation defaults, not a promise of the assigned plan for a particular account/application; Amazon says higher seller-specific rates may apply. Use `x-amzn-RateLimit-Limit` when returned, but remember the header may be absent and does not show every applicable usage-plan threshold.[2] [6] [9] [10]
 
-**Implementation recommendations (not Amazon guarantees):** treat these GETs as read-only/idempotent; validate mutually exclusive search modes and conditional inputs before sending; use bounded backoff and jitter for throttling or transient service failures; avoid retrying unchanged malformed or denied requests; and use a shared limiter if multiple workers call the same operation. Do not hard-code either disputed published default as the account’s actual quota.
+**Implementation recommendations (not Amazon guarantees):** treat these GETs as read-only/idempotent; validate mutually exclusive search modes and conditional inputs before sending; use bounded backoff and jitter for throttling or transient service failures; avoid retrying unchanged malformed or denied requests; and use a shared limiter if multiple workers call the same operation. Do not assume the published default is the account's actual quota.
 
 ## Errors and response handling
 
@@ -94,11 +94,13 @@ No sandbox or live account tests were performed for this dossier. The document m
 
 ## Official references
 
-[1]: https://developer-docs.amazon.com/sp-api/docs/catalog-items-api-v2022-04-01-reference "Catalog Items API v2022-04-01 Reference"
+[1]: https://developer-docs.amazon.com/sp-api/reference/catalog-items-v2022-04-01 "Catalog Items API v2022-04-01 Reference"
 [2]: https://github.com/amzn/selling-partner-api-models/blob/main/models/catalog-items-api-model/catalogItems_2022-04-01.json "Official versioned Catalog Items API model"
 [3]: https://developer-docs.amazon.com/sp-api/docs/catalog-items-api "Catalog Items API overview and role table"
 [4]: https://developer-docs.amazon.com/sp-api/docs/sp-api-endpoints "SP-API endpoints"
-[5]: https://developer-docs.amazon/sp-api/docs/store-identifiers "Amazon store identifiers"
+[5]: https://developer-docs.amazon.com/sp-api/docs/marketplace-ids "Amazon marketplace IDs"
 [6]: https://developer-docs.amazon.com/sp-api/docs/usage-plans-and-rate-limits "Usage plans and rate limits"
-[7]: https://developer-docs.amazon/sp-api/docs/listings-items-api "Listings Items API"
-[8]: https://developer-docs.amazon/sp-api/docs/product-type-definitions-api "Product Type Definitions API"
+[7]: https://developer-docs.amazon.com/sp-api/docs/listings-items-api "Listings Items API"
+[8]: https://developer-docs.amazon.com/sp-api/docs/product-type-definitions-api "Product Type Definitions API"
+[9]: https://developer-docs.amazon.com/sp-api/reference/searchcatalogitems "searchCatalogItems operation reference"
+[10]: https://developer-docs.amazon.com/sp-api/reference/getcatalogitem "getCatalogItem operation reference"

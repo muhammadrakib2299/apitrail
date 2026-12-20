@@ -31,6 +31,16 @@ guides:
     tags: [Onboarding, OAuth, Roles, Regions]
     href: /marketplaces/amazon/guides/seller-onboarding
 
+  - id: amazon-sellers-api
+    marketplace: amazon-sp-api
+    type: api
+    topic: access
+    title: Amazon Sellers API
+    summary: Resolve a seller's marketplace participation and, when needed, EU seller account details with operation-specific roles and data boundaries.
+    scope: Seller account · marketplace participation
+    tags: [Sellers API, Roles, Marketplaces, EU account details]
+    href: /marketplaces/amazon/apis/sellers
+
   - id: amazon-active-listing-migration
     marketplace: amazon-sp-api
     type: workflow
@@ -40,6 +50,26 @@ guides:
     scope: Baseline · catalog · staged writes
     tags: [Reports API, Listings Items, Catalog Items, Product types]
     href: /marketplaces/amazon/workflows/active-listing-migration
+
+  - id: amazon-listings-restrictions-api
+    marketplace: amazon-sp-api
+    type: api
+    topic: migration
+    title: Amazon Listings Restrictions API
+    summary: Check ASIN restrictions by marketplace and condition before a listing write, while keeping the result distinct from listing approval.
+    scope: ASIN preflight · restrictions · marketplace
+    tags: [Listings Restrictions, ASIN, Product Listing, Preflight]
+    href: /marketplaces/amazon/apis/listings-restrictions
+
+  - id: amazon-product-type-definitions-api
+    marketplace: amazon-sp-api
+    type: api
+    topic: migration
+    title: Amazon Product Type Definitions API
+    summary: Search product types and retrieve marketplace-specific listing schemas, requirements, and temporary schema links.
+    scope: Product type · listing schema · marketplace
+    tags: [Product types, JSON Schema, Listings Items, Feeds]
+    href: /marketplaces/amazon/apis/product-type-definitions
 
   - id: amazon-inventory-and-listings
     marketplace: amazon-sp-api

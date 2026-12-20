@@ -4,9 +4,9 @@ This workflow is for moving a seller's existing Amazon listings into a new integ
 
 | Field | Value |
 |---|---|
-| Core APIs | Reports v2021-06-30, Listings Items v2021-08-01, Catalog Items v2022-04-01, Product Type Definitions v2020-09-01 |
+| Core APIs | Sellers v1, Reports v2021-06-30, Listings Items v2021-08-01, Listings Restrictions v2021-08-01, Catalog Items v2022-04-01, Product Type Definitions v2020-09-01 |
 | Optional workflows | Feeds v2021-06-30 for bulk writes, Notifications v1 for supported event signals, FBA Inventory v1 for FBA stock |
-| Evidence | Official documentation reviewed 2026-11-05; no account or sandbox testing |
+| Evidence | Official documentation reviewed 2026-12-21; no account or sandbox testing |
 
 ## Data objects: do not merge these into one record
 
@@ -23,6 +23,8 @@ Use `(sellingPartnerId, marketplaceId, sellerSKU)` as a practical seller-listing
 ## Stage 0 — Confirm migration scope and account access
 
 Before importing data, confirm seller authorization, required roles, regional API host, authorized marketplace IDs, seller type, target warehouse, fulfillment scope (MFN/FBA), listing count, and the internal source of truth for SKU, brand, category, product type, variations, price, and quantity. These are product decisions; Amazon does not decide your cross-system conflict policy.
+
+After authorization, use Sellers API `getMarketplaceParticipations` in the correct region to discover returned marketplace IDs and participation flags; it has no request parameters. Use the Sellers API role mapping for permitted roles. `getAccount` is EU-only and should be called only when the migration needs its additional business/account details. This participation read does not replace an item-level restriction check or establish that a seller may list a particular product. See the [Sellers API dossier](../apis/sellers.md).
 
 Create a migration record per seller and marketplace with a start time, source, filters, cursor/report ID, counts, errors, and last successful checkpoint. Do not include refresh tokens, buyer data, or raw secrets in this ledger.
 
@@ -61,11 +63,12 @@ Listings Items exposes `BUYABLE` (shoppers can purchase) and `DISCOVERABLE` (vis
 
 ## Stage 3 — Enrich category, brand, and product data
 
-1. If a seller listing has an ASIN, request catalog fields needed from Catalog Items (for example `summaries`, `attributes`, `classifications`, `identifiers`, and `productTypes`). If it has only GTIN/UPC/EAN/ISBN, search by supported identifier and marketplace. Respect Catalog Items identifier/keyword constraints and operation limits.
-2. Treat Catalog Items output as Amazon catalog facts, not proof of seller ownership and not a seller's complete offer. Catalog brand/classification may be absent or differ from a seller's desired listing fields.
-3. Resolve a candidate product type. Then use PTD `searchDefinitionsProductTypes` and `getDefinitionsProductType` for the target marketplace. Include seller ID when seller-specific requirements/brand values are relevant and approved.
-4. Validate seller-owned attributes against the current returned schema. Product type definitions are marketplace-specific and can change; cache with version/locale/marketplace metadata and refresh when definitions or product-type change notifications require it.
-5. Define explicit field ownership. For example, catalog data can suggest a brand or browse classification, but do not overwrite the seller's own listing attributes without an approved mapping rule.
+1. For a known ASIN and intended condition, use Listings Restrictions `getListingsRestrictions` for each target marketplace before creating or relisting an offer. Review returned reason codes and action links. An empty restrictions list is not proof that the listing will pass every validation or become buyable. See the [Listings Restrictions dossier](../apis/listings-restrictions.md).
+2. If a seller listing has an ASIN, request needed catalog fields from Catalog Items (for example `summaries`, `attributes`, `classifications`, `identifiers`, and `productTypes`). If it has only GTIN/UPC/EAN/ISBN, search by a supported identifier and marketplace. Respect Catalog Items identifier/keyword constraints and operation limits.
+3. Treat Catalog Items output as Amazon catalog facts, not proof of seller ownership and not a seller's complete offer. Catalog brand/classification may be absent or differ from a seller's desired listing fields.
+4. Resolve a candidate product type. Then use PTD `searchDefinitionsProductTypes` and `getDefinitionsProductType` for the target marketplace. Include seller ID when seller-specific requirements/brand values are relevant and approved. See the [Product Type Definitions dossier](../apis/product-type-definitions.md).
+5. Validate seller-owned attributes against the current returned schema. Product type definitions are marketplace-specific; record the returned definition version and marketplace, and download temporary schema links before they expire.
+6. Define explicit field ownership. For example, catalog data can suggest a brand or browse classification, but do not overwrite the seller's own listing attributes without an approved mapping rule.
 
 ## Stage 4 — Dry-run and approve changes
 
@@ -115,8 +118,10 @@ A safe rollout is: baseline → dry-run → small canary → verify read-back �
 - [Listings Items search reference](https://developer-docs.amazon.com/sp-api/reference/searchlistingsitems)
 - [Inventory report types](https://developer-docs.amazon.com/sp-api/docs/report-type-values-inventory)
 - [Reports lifecycle](https://developer-docs.amazon.com/sp-api/docs/reports-api-v2021-06-30-use-case-guide)
-- [Catalog Items API](https://developer-docs.amazon.com/sp-api/docs/catalog-items-api-v2022-04-01-reference)
-- [Product Type Definitions API](https://developer-docs.amazon.com/sp-api/docs/product-type-api-use-case-guide)
+- [Sellers API overview](https://developer-docs.amazon.com/sp-api/docs/sellers-api) and [get seller market participation](https://developer-docs.amazon.com/sp-api/docs/get-seller-market-participation)
+- [Listings Restrictions API overview](https://developer-docs.amazon.com/sp-api/docs/listings-restrictions-api) and [get listings restrictions](https://developer-docs.amazon.com/sp-api/docs/get-listings-restrictions)
+- [Catalog Items API overview](https://developer-docs.amazon.com/sp-api/docs/catalog-items-api)
+- [Product Type Definitions API overview](https://developer-docs.amazon.com/sp-api/docs/product-type-definitions-api), [search available product types](https://developer-docs.amazon.com/sp-api/docs/search-available-product-type-definitions), and [retrieve a product type definition](https://developer-docs.amazon.com/sp-api/docs/retrieve-a-product-type-definition)
 - [Feeds API use-case guide](https://developer-docs.amazon.com/sp-api/docs/feeds-api-v2021-06-30-use-case-guide)
 - [JSON listing feed schema](https://developer-docs.amazon.com/sp-api/docs/listings-feed-type-values)
 - [Notification type values](https://developer-docs.amazon.com/sp-api/docs/notification-type-values)
