@@ -2,6 +2,13 @@
 
 Substantive updates to this marketplace guide, newest first. Dates are when content was reviewed and published here, not Amazon release dates. Every entry is a documentation review; no sandbox or production tests have been performed.
 
+## 2026-12-21
+
+- **Changed:** Added operation dossiers for [Sellers](apis/sellers.md), [Listings Restrictions](apis/listings-restrictions.md), and [Product Type Definitions](apis/product-type-definitions.md); integrated their sources and routes into the catalog, index, guide directory, and [active listing migration workflow](workflows/active-listing-migration.md). Corrected the Catalog Items reference URL and current rate-limit statement, fixed the Amazon Orders reference host, and reconciled the dated 57-entry snapshot wording.
+- **Reason/source:** Rechecked Amazon's current API references, versioned models, role mappings, use-case guides, and operation-specific rate-limit pages; sources are linked in the affected dossiers.
+- **Scope:** Seller-side listing-migration prerequisites and selected SP-API operation references; versions are listed in each dossier.
+- **Migration/impact:** No integration or API behavior was tested. PTD burst sources and Sellers role guidance contain scope/direction distinctions that are recorded in the dossiers; verify current app and account eligibility before implementation.
+
 ## 2026-11-06
 
 - **Changed:** Added operation-level dossiers for [Catalog Items](apis/catalog-items-reference.md), [Listings Items](apis/listings-items.md), [Orders](apis/orders.md), [Reports](apis/reports.md), [Finances](apis/finances.md), [Feeds](apis/feeds.md), and [FBA Inventory](apis/fba-inventory.md); the [seller-versus-vendor API comparison](apis/seller-vendor-comparison.md); and the [Notifications integration guide](guides/notifications-integration.md).

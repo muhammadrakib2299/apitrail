@@ -13,9 +13,15 @@ marketplaces:
       - name: Orders API
         version: 2026-01-01
         docs_url: https://developer-docs.amazon.com/sp-api/docs/orders-api
+      - name: Sellers API
+        version: v1
+        docs_url: https://developer-docs.amazon.com/sp-api/docs/sellers-api
       - name: Listings Items API
         version: 2021-08-01
         docs_url: https://developer-docs.amazon.com/sp-api/docs/listings-items-api
+      - name: Listings Restrictions API
+        version: 2021-08-01
+        docs_url: https://developer-docs.amazon.com/sp-api/docs/listings-restrictions-api
       - name: Catalog Items API
         version: 2022-04-01
         docs_url: https://developer-docs.amazon.com/sp-api/docs/catalog-items-api
@@ -41,9 +47,13 @@ marketplaces:
       - https://developer-docs.amazon.com/sp-api/docs/sp-api-models
       - https://developer-docs.amazon.com/sp-api/docs/onboarding-overview
       - https://developer-docs.amazon.com/sp-api/docs/building-listings-management-workflows-guide
+      - https://developer-docs.amazon.com/sp-api/docs/sellers-api
+      - https://developer-docs.amazon.com/sp-api/docs/listings-restrictions-api
+      - https://developer-docs.amazon.com/sp-api/docs/product-type-definitions-api
+      - https://developer-docs.amazon.com/sp-api/docs/role-mappings
       - https://developer-docs.amazon.com/sp-api/docs/orders-api-migration-guide
       - https://developer-docs.amazon.com/sp-api/docs/sp-api-deprecations
-    last_verified: "2026-11-05"
+    last_verified: "2026-12-21"
     guide: ../marketplaces/amazon/README.md
     # The official developer-documentation entry point, linked as "Official docs".
     docs_home: https://developer-docs.amazon.com/sp-api/docs/welcome
@@ -66,6 +76,12 @@ marketplaces:
         href: /marketplaces/amazon/apis/catalog-items
       - label: Catalog Items operations
         href: /marketplaces/amazon/apis/catalog-items-reference
+      - label: Sellers API
+        href: /marketplaces/amazon/apis/sellers
+      - label: Listings Restrictions API
+        href: /marketplaces/amazon/apis/listings-restrictions
+      - label: Product Type Definitions API
+        href: /marketplaces/amazon/apis/product-type-definitions
       - label: Seller vs. Vendor APIs
         href: /marketplaces/amazon/apis/seller-vendor-comparison
       - label: Listings Items API
@@ -91,7 +107,7 @@ marketplaces:
       - Europe
       - Far East
     scope: "API map · workflows · onboarding"
-    notes: "Official docs reviewed; no sandbox or production tests performed. The Amazon SP-API Models directory contained 57 API/model-family headings on 2026-11-05; this is not an operation count and includes vendor-only and special-purpose entries. Orders API v0 is deprecated and listed operations are scheduled for removal on 2027-03-27; this guide targets v2026-01-01 for new work."
+    notes: "Official docs reviewed through 2026-12-21; no sandbox or production tests performed. The Amazon SP-API Models directory contained 57 API/model-family headings in the 2026-11-06 historical snapshot; this is not a current count or operation count and includes vendor-only and special-purpose entries. Orders API v0 is deprecated and listed operations are scheduled for removal on 2027-03-27; this guide targets v2026-01-01 for new work."
 
   - id: tiktok-shop-partner-api
     name: TikTok Shop Partner API

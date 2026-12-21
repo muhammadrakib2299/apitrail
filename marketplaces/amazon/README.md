@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Documentation status | Source-linked implementation guidance; no integration claim |
-| Scope | Seller account authorization, listing migration, catalog enrichment, seller-fulfilled listings, order-sync entry point |
+| Scope | Seller account authorization, listing migration, catalog enrichment, seller-fulfilled listings, and selected SP-API operation dossiers |
 | Evidence | Official Amazon documentation reviewed; no sandbox or production tests performed |
-| Last checked | 2026-11-06 |
+| Last checked | 2026-12-21 |
 
 This independent guide helps developers plan a seller-side integration with Amazon. It does not claim that this repository connects to Amazon or that any example has been production-tested.
 
@@ -29,11 +29,11 @@ The [development guide](guides/development-guide.md) covers version selection, r
 
 ## Scope and evidence boundaries
 
-Amazon's official SP-API Models directory listed **57 API/model-family entries on 2026-11-06**. That includes seller-only, vendor-only, shared, and special/region-specific entries; it is not an operation count or a list of APIs every seller needs. See the [API directory and count method](apis/index.md).
+The **57 API/model-family entries** figure is a historical snapshot of Amazon's official SP-API Models directory reviewed on 2026-11-06. It includes seller-only, vendor-only, shared, and special/region-specific entries; it is not a current directory count, operation count, or list of APIs every seller needs. See the [API directory and count method](apis/index.md).
 
-The comparison page classifies all 57 directory entries by seller, vendor, shared, or program-specific use-case evidence. The first operation-level batch covers [Catalog Items](apis/catalog-items-reference.md), [Listings Items](apis/listings-items.md), [Orders](apis/orders.md), and [Reports](apis/reports.md); Orders and Listings Items also include credential-safe Python examples and error handling. The next batch covers [Finances](apis/finances.md), [Feeds](apis/feeds.md), and [FBA Inventory](apis/fba-inventory.md). See the [Notifications integration guide](guides/notifications-integration.md) for Amazon event delivery and optional forwarding to application webhooks. The longer [Catalog Items integration guide](apis/catalog-items.md) preserves the existing workflow examples.
+The comparison page classifies the entries in that dated snapshot by seller, vendor, shared, or program-specific use-case evidence. Operation dossiers now cover [Catalog Items](apis/catalog-items-reference.md), [Listings Items](apis/listings-items.md), [Orders](apis/orders.md), [Reports](apis/reports.md), [Finances](apis/finances.md), [Feeds](apis/feeds.md), [FBA Inventory](apis/fba-inventory.md), [Sellers](apis/sellers.md), [Listings Restrictions](apis/listings-restrictions.md), and [Product Type Definitions](apis/product-type-definitions.md). Orders and Listings Items also include credential-safe Python examples and error handling. See the [Notifications integration guide](guides/notifications-integration.md) for Amazon event delivery and optional forwarding to application webhooks. The longer [Catalog Items integration guide](apis/catalog-items.md) preserves the existing workflow examples.
 
-The current deep coverage is focused on seller onboarding, active listing migration, catalog enrichment, and the associated API connections. These operation dossiers are documentation reviews, not sandbox or production tests. Dossiers for the remaining API families are still pending. Each operation must be checked for its current model version, seller/vendor eligibility, role, region, input/output schema, rate limit, pagination, and workflow before implementation.
+The current deep coverage is focused on seller onboarding, active listing migration, catalog enrichment, and the associated API connections. These operation dossiers are documentation reviews, not sandbox or production tests. Dossiers for other API families remain pending. Before implementation, check the current model version, seller/vendor eligibility, role, region, input/output schema, rate limit, pagination, and workflow for each operation.
 
 **Documented** means Amazon's linked documentation describes the behavior. **Recommended** labels engineering practices, not provider guarantees. **Tested** is reserved for behavior observed in an authorized environment with scope/date recorded; no material in this guide currently has that status.
 
